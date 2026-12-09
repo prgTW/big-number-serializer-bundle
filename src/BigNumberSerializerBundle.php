@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace prgTW\BigNumberSerializerBundle;
 
 use prgTW\BigNumberSerializerBundle\DependencyInjection\BigNumberSerializerExtension;
+use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
 class BigNumberSerializerBundle extends Bundle
@@ -17,7 +18,7 @@ class BigNumberSerializerBundle extends Bundle
 	}
 
 	/** {@inheritdoc} */
-	public function getContainerExtension()
+	public function getContainerExtension(): ?ExtensionInterface
 	{
 		return new BigNumberSerializerExtension($this->alias);
 	}
